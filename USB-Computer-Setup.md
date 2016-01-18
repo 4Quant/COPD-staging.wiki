@@ -33,10 +33,12 @@ brew install maven
 ## Nice to Have
 
 * R
-* RStudio
-* Anaconda Python
-* OpenCV 2.4
-* ITK
+* RStudio - done
+* Anaconda Python - [Download Link] (http://docs.continuum.io/anaconda/install#os-x-install)
+* OpenCV 2.4 [Download Link](http://opencv.org/) - downloaded but not installed.
+* ITK 
+** [Document Download Link](http://www.itk.org/ItkSoftwareGuide.pdf) 
+** [Package Download Link]()
 * MeVisLab
 * Paraview
 
