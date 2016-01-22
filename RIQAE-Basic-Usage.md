@@ -2,7 +2,7 @@
 
 # User
 
-The program can be executed by running the fourquant.db.demo class. Since there are many dependencies, I suggest downloading the complete.tar from the downloads section. 
+The program can be executed by running the fourquant.riqae.demo class. Since there are many dependencies, I suggest downloading the complete.tar from the downloads section. 
 To run simply execute the following command from within the zip file
 
 ```java -cp assembly/libs/datanucleus-api-jdo-3.2.6.jar:assembly/libs/datanucleus-core-3.2.10.jar:assembly/libs/datanucleus-rdbms-3.2.9.jar:assembly/target/riqae-assembly-0.1-SNAPSHOT.jar fourquant.riqae.demo -?```
