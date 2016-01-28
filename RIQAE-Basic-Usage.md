@@ -191,9 +191,9 @@ And analyze it using standard SQL commands and join it to other tables (includin
 For example:
 
 ```
-select imtable.sample 
-from stolz45 imtable, simplecsv pttable 
-where imtable.sample == pttable.filename 
+SELECT imtable.sample 
+FROM stolz45 imtable, simplecsv pttable 
+WHERE imtable.sample == pttable.filename 
       AND include == "true";
 ```
 
