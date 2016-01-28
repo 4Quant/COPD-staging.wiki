@@ -191,7 +191,10 @@ And analyze it using standard SQL commands and join it to other tables (includin
 For example:
 
 ```
-select imtable.sample from stolz45 imtable, simplecsv pttable where imtable.sample == pttable.filename AND include == "true";
+select imtable.sample 
+from stolz45 imtable, simplecsv pttable 
+where imtable.sample == pttable.filename 
+      AND include == "true";
 ```
 
 
