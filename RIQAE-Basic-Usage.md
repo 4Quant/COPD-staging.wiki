@@ -203,6 +203,14 @@ Producing a result of:
 [is_00008.jpg,[ArrayBuffer(0.0, 111.11111111111111, 222.22222222222223, 333.33333333333337, 444.44444444444446, 555.5555555555555, 666.6666666666667, 777.7777777777778, 888.8888888888889, 1000.0),ArrayBuffer(2, 0, 0, 0, 0, 2, 0, 4, 0, 0)]]
 ```
 
+### Sample Select Images based on CSV table:
+
+```
+select imtable.sample from stolz45 imtable, simplecsv pttable where imtable.sample == pttable.filename AND include == "true";
+```
+
+
+
 ## Comparing
 
 To compare image, there is the ```HIST_COMPARE``` function which takes two images as arguments
@@ -228,6 +236,7 @@ Results in:
 [is_00048.jpg,is_00051.jpg,0.2433341250201114]
 
 ```
+
 
 # Developer
 ## Usage
@@ -273,4 +282,5 @@ User Guide - http://hortonworks.com/wp-content/uploads/2014/05/Product-Guide-HDP
 Hive ODBC Driver for HDP 2.2 (v2.0)
 The Hortonworks Hive ODBC Driver allows you to connect popular Business Intelligence (BI) tools to query, analyze and visualize data stored within the Hortonworks Data Platform. The 2.0 driver supports new HDP 2.2 features including Temporary Tables, Transactions with ACID guarantees and multiple HiveServer2 instances in High Availability configuration via Zookeeper.
 ```
+
 
