@@ -187,6 +187,15 @@ OPTIONS (path "~/Dropbox/myfile.file", header "true", inferSchema "true")
 
 And analyze it using standard SQL commands and join it to other tables (including image tables)
 
+
+For example:
+
+```
+select imtable.sample from stolz45 imtable, simplecsv pttable where imtable.sample == pttable.filename AND include == "true";
+```
+
+
+
 # Search Engines / Comparing Images
 Limited functionality has been built into the demo for comparing/searching images. The basic
 approach for comparing images is comparing their histograms. Histograms can be produced with the
@@ -201,12 +210,6 @@ Producing a result of:
 
 ```
 [is_00008.jpg,[ArrayBuffer(0.0, 111.11111111111111, 222.22222222222223, 333.33333333333337, 444.44444444444446, 555.5555555555555, 666.6666666666667, 777.7777777777778, 888.8888888888889, 1000.0),ArrayBuffer(2, 0, 0, 0, 0, 2, 0, 4, 0, 0)]]
-```
-
-### Sample Select Images based on CSV table:
-
-```
-select imtable.sample from stolz45 imtable, simplecsv pttable where imtable.sample == pttable.filename AND include == "true";
 ```
 
 
