@@ -10,6 +10,7 @@ To run simply execute the following command from within the zip file
 - To change the root path for finding images use the ```--rootdir``` argument
 - To change the depth of search ```--rootdepth``` (number of */ added to the query)
 - To change the filetype use ```--filext```
+- To change the Fiji Root Directory use ```--fijidir```
 
 This creates a new RIQAE instance as well as a connection to it. An example command that works from the home directory is 
 ```
@@ -215,6 +216,12 @@ Producing a result of:
 [is_00008.jpg,[ArrayBuffer(0.0, 111.11111111111111, 222.22222222222223, 333.33333333333337, 444.44444444444446, 555.5555555555555, 666.6666666666667, 777.7777777777778, 888.8888888888889, 1000.0),ArrayBuffer(2, 0, 0, 0, 0, 2, 0, 4, 0, 0)]]
 ```
 
+## Caching
+To avoid recalculating results caches of tables can be made using the ```CACHE``` command.
+
+```sql
+CACHE [LAZY] TABLE [AS SELECT] ...
+```
 
 
 ## Comparing
