@@ -39,6 +39,31 @@ SELECT pageid, adid
 FROM pageAds LATERAL VIEW explode(adid_list) adTable AS adid;
 ```
 
+### Real Example 
+Using Demo Table
+
+```sql
+select name, pathEle from demotable lateral view explode(fullpath) pTab as pathEle;
+```
+
+- _result_
+
+```bash
++--------------+--------------+--+
+|     name     |     ele      |
++--------------+--------------+--+
+| flt_img.tif  | file:        |
+| flt_img.tif  | Users        |
+| flt_img.tif  | mader        |
+| flt_img.tif  | Dropbox      |
+| flt_img.tif  | 4Quant       |
+| flt_img.tif  | Projects     |
+| flt_img.tif  | usb-riqae    |
+| flt_img.tif  | documents    |
+| flt_img.tif  | flt_img.tif  |
++--------------+--------------+--+
+```
+
 See more examples [here](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+LateralView)
 
 ## Help Inside of Hive
