@@ -24,3 +24,16 @@ FROM pageAds LATERAL VIEW explode(adid_list) adTable AS adid;
 ```
 
 See more examples [here](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+LateralView)
+
+## Help Inside of Hive
+
+### List functions
+
+```sql
+show functions "run.*"
+```
+
+### Get help for functions
+```sql
+describe function str_to_map;
+```
