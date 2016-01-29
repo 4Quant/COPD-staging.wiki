@@ -16,6 +16,22 @@ CREATE EXTERNAL TABLE output_test as (SELECT sample from demotable) STORED AS PA
 SELECT explode(myMap) AS (myMapKey, myMapValue) FROM myMapTable;
 ```
 
+### Real Example
+```sql
+select explode(str_to_map("lungvol=5,age=10",",","=")) as (mmk,mmv);
+```
+
+- _Result_
+
+```bash
++----------+------+--+
+|   mmk    | mmv  |
++----------+------+--+
+| lungvol  | 5    |
+| age      | 10   |
++----------+------+--+
+```
+
 ## Lateral Views
 
 ```sql
