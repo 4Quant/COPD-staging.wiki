@@ -7,3 +7,20 @@ CREATE EXTERNAL TABLE parquet_test (name string) STORED AS PARQUET LOCATION '/Us
 
 CREATE EXTERNAL TABLE output_test as (SELECT sample from demotable) STORED AS PARQUET LOCATION '/Users/mader/Desktop/outputdb';
 ```
+
+
+
+## Exploding Tables (Useful for Map-fields)
+
+```sql
+SELECT explode(myMap) AS (myMapKey, myMapValue) FROM myMapTable;
+```
+
+## Lateral Views
+
+```sql
+SELECT pageid, adid
+FROM pageAds LATERAL VIEW explode(adid_list) adTable AS adid;
+```
+
+See more examples [here](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+LateralView)
