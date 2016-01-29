@@ -1,5 +1,14 @@
 ## Creating new Tables
+### Temporary Tables
 
+From a subset of results
+```sql
+CREATE TEMPORARY TABLE seglungs (key string, val string);
+INSERT OVERWRITE TABLE seglungs select name,parent from demotable;
+```
+
+
+### External
 ```sql
 CREATE EXTERNAL TABLE parquet_test (name string) STORED AS PARQUET LOCATION '/Users/mader/Desktop/testdb';
 ```
