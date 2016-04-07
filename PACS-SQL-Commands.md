@@ -42,7 +42,7 @@ OPTIONS (path "src/test/resources/simple_names.csv");
 ```
 CREATE TEMPORARY TABLE CSVFedPacs
 USING fourquant.pacs
-OPTIONS (bind "YETI" username "OSIRIX" server "localhost" port "11112" path "src/test/resources/simple_names.csv" complete true);
+OPTIONS (bind "YETI", username "OSIRIX", server "localhost", port "11112", path "src/test/resources/simple_names.csv");
 ```
 
 To check to make sure the table has been loaded
