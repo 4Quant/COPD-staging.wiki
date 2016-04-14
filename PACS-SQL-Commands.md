@@ -152,6 +152,7 @@ This shows for each patient how many missing scans from csv file
 
 Just a single patient dataset
 
+*DEPRICATED* Use fetch_dicom_imagej 
 ```
 SELECT fetch_dicom_file("NDSB_140","Ndsb_140");
 ```
