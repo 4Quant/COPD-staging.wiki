@@ -155,6 +155,7 @@ Just a single patient dataset
 ```
 SELECT fetch_dicom_file("NDSB_140","Ndsb_140");
 ```
+(Note: in this example, StudyInstanceUID="NDSB_140", SeriesInstanceUID="Ndsb_140");
 
 Run on multiple patients
 
