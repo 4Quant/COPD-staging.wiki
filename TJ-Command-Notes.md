@@ -63,6 +63,23 @@ results:
 
 ```
 
+a more complex where clause:
+
+```
+select patientname,seriesDescription,runmap(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Measure","") from csvfedpacs  WHERE success=true AND seriesdescription like 'WB%';
+```
+results
+```
++--------------------+--------------------+--------------------------------------------------+--+
+|    patientname     | seriesDescription  |                       _c2                        |
++--------------------+--------------------+--------------------------------------------------+--+
+| Neri Mario Fasulo  | WB_3D              | {"Area":[490000.0],"Mean":[304.36871337890625]}  |
++--------------------+--------------------+--------------------------------------------------+--+
+
+```
+
+
+
 # Next Steps:
 
 1. Install COPD Plugins to FIJI 
