@@ -250,6 +250,10 @@ Results in:
 
 ```
 
+# Non-image Commands
+
+- ```runrow(image, macro_command)``` -  Run a function on an image and return the first row of the results table as a map
+- ```runmap(image, macro_command)``` -  Run a function on an image and return the first row of the results table as a map
 
 # Developer
 ## Usage
