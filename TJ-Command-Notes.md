@@ -8,7 +8,7 @@ java -cp assembly/libs/datanucleus-api-jdo-3.2.6.jar:assembly/libs/datanucleus-c
 
 Load data from PACS based on CSV file info:
 ```
-CREATE TEMPORARY TABLE CSVFedPacs2 USING fourquant.pacs OPTIONS (bind "YETI", username "OSIRIX", server "localhost", port "11112", path "simple_names.csv");
+CREATE TEMPORARY TABLE CSVFedPacs USING fourquant.pacs OPTIONS (bind "YETI", username "OSIRIX", server "localhost", port "11112", path "simple_names.csv");
 ```
 
 ### Some random examples of queries... 
