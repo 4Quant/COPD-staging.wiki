@@ -21,3 +21,16 @@ SELECT name,mean(subtract(image,run2(image,"Median...","radius=3"))) AS Result
 ```
 select name,runmap(image,"Measure","") from demotable limit 5;
 ```
+
+### Loading single sequence 
+
+```
+select fetch_dicom_imagej("1.2.840.113845.11.1000000001951524609.20160229115028.6883883","1.2.840.113619.2.80.973279070.31151.1456938587.1.4.1");
+
+```
+Display details of files loaded
+```
+select fetch_dicom_file("1.2.840.113845.11.1000000001951524609.20160229115028.6883883","1.2.840.113619.2.80.973279070.31151.1456938587.1.4.1");
+```
+
+
