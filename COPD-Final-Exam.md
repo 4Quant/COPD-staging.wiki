@@ -29,10 +29,10 @@ select patientName,success,patientID,studyDescription,seriesDescription from STO
 +------------------------+----------+----------------+---------------------------+--------------------------------+--+
 |      patientName       | success  |   patientID    |     studyDescription      |       seriesDescription        |
 +------------------------+----------+----------------+---------------------------+--------------------------------+--+
-| Kilcher Heinz          | true     | USB0003110656  | Ct Thorax-Abdomen-Becken  | Monitoring 10.0 B30s           |
+| Killamanjari Heinz          | true     | USB00012312356  | Ct Thorax-Abdomen-Becken  | Monitoring 10.0 B30s           |
 |
-| Ziegler Peter          | true     | USB0003138461  | Ct Thorax                 | Monitoring 10.0 B31f           |
-| Ziegler Peter          | true     | USB0002387773  | Ct Thorax -Hals           | Thorax 3.0 I31f 3              |
+| Zinfindel Peter          | true     | USB0003131238461  | Ct Thorax                 | Monitoring 10.0 B31f           |
+| Zippy Peter          | true     | USB00012312773  | Ct Thorax -Hals           | Thorax 3.0 I31f 3              |
 +------------------------+----------+----------------+---------------------------+--------------------------------+--+
 34 rows selected (2.604 seconds)
 
