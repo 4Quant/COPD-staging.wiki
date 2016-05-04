@@ -46,3 +46,14 @@ select patientname,seriesDescription,runmap(fetch_dicom_imagej(studyInstanceUID,
 
 ```
 
+### Perform Lung Segmentation and Quantization on all Stolz45
+```
+
+select patientID,studydate,runmap(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"PD LAA Quantify SegmentedLung","") from Stolz45 where success=true;
+```
+
+Compare Results to known values:
+```
+
+
+```
