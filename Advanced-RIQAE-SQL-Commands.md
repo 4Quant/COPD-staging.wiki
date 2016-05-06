@@ -1,12 +1,17 @@
 ## Creating new Tables
 ### Temporary Tables
 
-From a subset of results
+From a subset of results (valid entries in the database)
+
 ```sql
-CREATE TEMPORARY TABLE seglungs (key string, val string);
-INSERT OVERWRITE TABLE seglungs select name,parent from demotable;
+CREATE TEMPORARY TABLE valid_patients (name string, studyID string, seriesID string);
+INSERT OVERWRITE TABLE valid_patients select patientName,studyInstanceUID,seriesInstanceUID from DemoPacs where success=true;
 ```
 
+```sql
+CREATE TEMPORARY TABLE valid_patients_images (patient string, imagedata binary); //TODO not quite working yet
+INSERT OVERWRITE TABLE ct_images select patientName,fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID) from DemoPacs where success=true;
+```
 
 ### External
 ```sql
