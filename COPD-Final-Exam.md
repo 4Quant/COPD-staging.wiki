@@ -52,8 +52,7 @@ select patientname,seriesDescription,runmap(fetch_dicom_imagej(studyInstanceUID,
 select patientID,studydate,runmap(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"PD LAA Quantify SegmentedLung","") from Stolz45 where success=true;
 ```
 
-Compare Results to known values:
+Example of NSLICES
 ```
-
-
+select patientname,patientID,studydate,seriesDescription,nslices(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID)) AS sliceNums from Stolz3id  WHERE success=true AND seriesdescription like 'Thorax%I26f%' AND nslices(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID))>310;
 ```
