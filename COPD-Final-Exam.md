@@ -56,3 +56,9 @@ Example of NSLICES
 ```
 select patientname,patientID,studydate,seriesDescription,nslices(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID)) AS sliceNums from Stolz3id  WHERE success=true AND seriesdescription like 'Thorax%I26f%' AND nslices(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID))>310;
 ```
+
+Example of Lung Segmentation and Quantification
+```
+select patientID,studydate,seriesdescription,runmap(run2(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Segment Lung Tissue",""),"PD LAA Quantify SegmentedLung","") from Stolz3id where success=true;
+
+```
