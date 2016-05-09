@@ -47,6 +47,8 @@ Should result in:
 ```
 ## PACS based COPD
 - Setup OSIRIX PACS 
+
+
 - Create PatientList CSV input file
 - Query to Complete PatientList
 - Perform Simple Quantization on PatientList
