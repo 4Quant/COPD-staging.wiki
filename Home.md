@@ -46,10 +46,43 @@ Should result in:
 
 ```
 ## PACS based COPD
-- Setup OSIRIX PACS 
+- [Setup Osirix as a PACS](https://github.com/4Quant/COPD-staging/wiki/How-To-Setup-Osirix-PACS)  
+- Load Patient Data to Osirix PACS 
+- Create PatientList CSV input file.  As a demo, create a sample PatientList file containing a list of PatientNames taken from your Osirix PACS.  Include any available fields of the following:
+```
+PatientName;PatientID;StudyInstanceUID;StudyDate;StudyDescription;SeriesInstanceUID;SeriesDescription;Result
+```
 
+So for three made up subjects, with some names and some patientID available, a typical file will be:
+```
+yeti:riqae tomjre$ cat studyData3.csv 
+Patient Name;Patient ID;Study Instance UID;Study Date;Study Description;Series Instance UID;SeriesDescription Description;Result
+Neri^Mario;;;;;;;
+Rossi Maria;;;;;;;
+Verdi Simona;;;;;;;
 
-- Create PatientList CSV input file
+```
+- Load Table based on this CSV file:
+```
+CREATE TEMPORARY TABLE studyData3 USING fourquant.pacs OPTIONS (bind "YETI", username "OSIRIX", server "localhost", port "11112", path "studyData3.csv");
+```
+
 - Query to Complete PatientList
+```
+select patientname,patientid,studydate,studydescription,success from studyData3;
+```
 - Perform Simple Quantization on PatientList
-- Perform COPD PD15/LAA Quantization
+```
+select patientname,seriesDescription,runmap(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Measure","") from csvfedpacs  WHERE success=true;
+```
+
+- Perform COPD PD15/LAA Quantization:
+
+```
+select patientname,seriesDescription,studydate,runmap(run2(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Segment Lung Tissue",""),"PD LAA Quantify SegmentedLung","") from studyData3 where success=true limit 5;
+```
+
+
+
+
+
