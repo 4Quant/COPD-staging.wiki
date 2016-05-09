@@ -2,6 +2,7 @@ Welcome to the COPD-staging wiki!
 
 ## Getting Started 
 - Install [Fiji](http://http://imagej.net/Fiji/Downloads) and note location of base directory (on MAC, this is typically: /Applications/Fiji.app/)
+- Install the COPD plugins.  These can be made from the source code available on this github site. ...
 - Install RIQAE
 - Create a subdirectory of home directory of RIQAE called "sampletifs" and copy some sample tifs to this subdirectory directory. [For same samples, click here sample - tifs](https://github.com/4Quant/COPD-staging/tree/master/src/test/resources/mockCTs)
 - Launch RIQAE - change to the base directory of RIQAE (.../riqae/): 
