@@ -2,7 +2,13 @@ Welcome to the COPD-staging wiki!
 
 ## Getting Started 
 - Install [Fiji](http://http://imagej.net/Fiji/Downloads) and note location of base directory (on MAC, this is typically: /Applications/Fiji.app/)
-- Install the COPD plugins.  These can be made from the source code available on this github site. ...
+- Download this repository to your local machine. Ensure that you have maven installed. From the principle directory of your machine you need to have maven installed on your machine and you simply run 
+```
+mvn package
+```
+
+which will produce a number of files in the ```target/``` directory. The ```-SNAPSHOT.jar```
+can be used as an ImageJ/FIJI plugin.
 - Install RIQAE
 - Create a subdirectory of home directory of RIQAE called "sampletifs" and copy some sample tifs to this subdirectory directory. [For same samples, click here sample - tifs](https://github.com/4Quant/COPD-staging/tree/master/src/test/resources/mockCTs)
 - Launch RIQAE - change to the base directory of RIQAE (.../riqae/): 
@@ -82,7 +88,6 @@ select patientname,seriesDescription,runmap(fetch_dicom_imagej(studyInstanceUID,
 ```
 select patientname,seriesDescription,studydate,runmap(run2(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Segment Lung Tissue",""),"PD LAA Quantify SegmentedLung","") from studyData3 where success=true limit 5;
 ```
-
 
 
 
