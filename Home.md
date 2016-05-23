@@ -227,7 +227,7 @@ select patientid,studydate,seriesDescription,runmap(run2(fetch_dicom_imagej(stud
 
 ```
 
-### FINISHED TESTING: Next
+### FINISHED PRELIMINARY SETUP/TESTING: What's Next?
 - Load real data into Osirix
 - Connect to your Hospital PACS: This will require obtaining the proper permissions for connecting. You will need to modify the connection parameters to match the new AET location and port.  For example:
 ```
