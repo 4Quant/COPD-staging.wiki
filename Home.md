@@ -1,6 +1,8 @@
 Welcome to the COPD-staging wiki!
 These instructions are intended for UNIX-based operating systems (MAC/Linux) and require a minimum of command-line experience.
 
+These instructions provide recommendations for using publicly available data.  Take the results posted below as guidelines as to what to expect when installing and testing your system. Your results may vary according to the actual data you are using, and the specific version of RIQAE and of the Fiji COPD plugin you are using. 
+
 ## Getting Started 
 ### 1. Basic Requirements
 Ensure the following are installed on your system:
@@ -227,4 +229,7 @@ select patientid,studydate,seriesDescription,runmap(run2(fetch_dicom_imagej(stud
 
 ### FINISHED TESTING: Next
 - Load real data into Osirix
-- Connect to your Hospital PACS: This will require obtaining the proper permissions for connecting. 
+- Connect to your Hospital PACS: This will require obtaining the proper permissions for connecting. You will need to modify the connection parameters to match the new AET location and port.  For example:
+```
+CREATE TEMPORARY TABLE simba USING fourquant.pacs OPTIONS (bind "YETI", username "GENERAL_HOSPITAL_PACS", server "10.1.1.231", port "11112", path "simba.csv");
+```
