@@ -86,9 +86,67 @@ Commands to type follow the example ```0: jdbc:hive2://127.0.0.1:8000/>``` promp
 +-----------+-----------------------+----------+--+
 8 rows selected (0.055 seconds)
 
+0: jdbc:hive2://127.0.0.1:8000/> select name,width,height,slices from demotable;
++--------------------------------------+--------+---------+---------+--+
+|                 name                 | width  | height  | slices  |
++--------------------------------------+--------+---------+---------+--+
+| 00SquareLung10by10.tif               | 31     | 32      | 2       |
+| 01SquareLung10k.tif                  | 221    | 155     | 2       |
+| 02TwoSquare9522.tif                  | 181    | 150     | 2       |
+| 03Lung3slices12658.tif               | 221    | 155     | 3       |
+| 04LungBronchi13345.tif               | 221    | 155     | 3       |
+| 05LungBronchiStomach14146_13345.tif  | 221    | 155     | 3       |
+| 06AddOutsideAir27031_13345.tif       | 221    | 155     | 3       |
+| 07AddNoise26095_13345.tif            | 221    | 155     | 3       |
+| 08AddBedding36603_13345.tif          | 221    | 155     | 3       |
+| 09AddSupport32464_13345.tif          | 221    | 155     | 3       |
++--------------------------------------+--------+---------+---------+--+
+10 rows selected (0.359 seconds)
+```
+- Perform a simple Fiji built-in plugin on each image of the demotable images:
+```
+0: jdbc:hive2://127.0.0.1:8000/> SELECT name,runmap(image,"Measure","") AS Measure FROM demotable;
++--------------------------------------+--------------------------------------------------------------------------------------------------+--+
+|                 name                 |                                             Measure                                              |
++--------------------------------------+--------------------------------------------------------------------------------------------------+--+
+| 00SquareLung10by10.tif               | {"Area":[17889.079331739402],"Mean":[67.92982046416581]}                                         |
+| 01SquareLung10k.tif                  | {"Area":[17889.079331739402],"Mean":[-210.55262005546635]}                                       |
+| 02TwoSquare9522.tif                  | {"Area":[14178.616372988607],"Mean":[-167.5700920810313]}                                        |
+| 03Lung3slices12658.tif               | {"Area":[17889.079331739402],"Mean":[67.92982046416581]}                                         |
+| 04LungBronchi13345.tif               | {"Area":[17889.079331739402],"Mean":[59.53279813165961]}                                         |
+| 05LungBronchiStomach14146_13345.tif  | {"Area":[17889.079331739402],"Mean":[59.53279813165961]}                                         |
+| 06AddOutsideAir27031_13345.tif       | {"Area":[17889.079331739402,17889.079331739402],"Mean":[59.53279813165961,-28.788322872573346]}  |
+| 07AddNoise26095_13345.tif            | {"Area":[17889.079331739402],"Mean":[-21.574660633484164]}                                       |
+| 08AddBedding36603_13345.tif          | {"Area":[17889.079331739402],"Mean":[-91.04387680630565]}                                        |
+| 09AddSupport32464_13345.tif          | {"Area":[17889.079331739402],"Mean":[-51.658794336593196]}                                       |
++--------------------------------------+--------------------------------------------------------------------------------------------------+--+
+10 rows selected (1.196 seconds)
 
 ```
-## PACS based COPD
+- Perform COPD-staging Plugins on demotable images:
+```
+0: jdbc:hive2://127.0.0.1:8000/> SELECT name,runmap(run2(image,"Segment Lung Tissue",""),"PD LAA Quantify SegmentedLung","") AS COPDQuantities FROM demotable;
++--------------------------------------+-------------------------------------------------------------------+--+
+|                 name                 |    COPDQuantities                                                                                                                                                                                                           |
++--------------------------------------+-------------------------------------------------------------------+--+
+| 00SquareLung10by10.tif               | {"LAA-950mm^3":[45.956472958489776],"LungVol (Liters)":[0.0],"PD15":[-1022.0]}
+| 01SquareLung10k.tif                  | {"LAA-950mm^3":[0.0,3861.388193807652],"LungVol (Liters)":[0.012,0.005],"PD15":[-684.0,-1008.0]}
+| 02TwoSquare9522.tif                  | {"LAA-950mm^3":[0.0],"LungVol (Liters)":[0.005],"PD15":[-684.0]}
+| 03Lung3slices12658.tif               | {"LAA-950mm^3":[0.0],"LungVol (Liters)":[0.012],"PD15":[-684.0]}
+| 04LungBronchi13345.tif               | {"LAA-950mm^3":[266.33865010033844],"LungVol (Liters)":[0.013],"PD15":[-684.0]}
+| 05LungBronchiStomach14146_13345.tif  | {"LAA-950mm^3":[266.33865010033844],"LungVol (Liters)":[0.013],"PD15":[-684.0]}
+| 06AddOutsideAir27031_13345.tif       | {"LAA-950mm^3":[266.33865010033844],"LungVol (Liters)":[0.013],"PD15":[-684.0]}
+| 07AddNoise26095_13345.tif            | {"LAA-950mm^3":[266.33865010033844],"LungVol (Liters)":[0.013],"PD15":[-684.0]}
+| 08AddBedding36603_13345.tif          | {"LAA-950mm^3":[266.33865010033844],"LungVol (Liters)":[0.013],"PD15":[-684.0]}
+| 09AddSupport32464_13345.tif          | {"LAA-950mm^3":[266.33865010033844],"LungVol (Liters)":[0.015],"PD15":[-688.0]}
++--------------------------------------+-------------------------------------------------------------------+--+
+10 rows selected (1.493 seconds)
+
+```
+
+
+### Connecting to a PACS: Osirix
+Now test the ability to connect to a PACS. As a first instance, we will connect to an Osirix instance running as a PACS on the same machine. 
 - [Setup Osirix as a PACS](https://github.com/4Quant/COPD-staging/wiki/How-To-Setup-Osirix-PACS)  
 - Load Patient Data to Osirix PACS 
 - Create PatientList CSV input file.  As a demo, create a sample PatientList file containing a list of PatientNames taken from your Osirix PACS.  Include any available fields of the following:
@@ -124,4 +182,3 @@ select patientname,seriesDescription,runmap(fetch_dicom_imagej(studyInstanceUID,
 ```
 select patientname,seriesDescription,studydate,runmap(run2(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Segment Lung Tissue",""),"PD LAA Quantify SegmentedLung","") from studyData3 where success=true limit 5;
 ```
-
