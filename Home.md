@@ -145,7 +145,7 @@ Commands to type follow the example ```0: jdbc:hive2://127.0.0.1:8000/>``` promp
 ```
 
 
-### Connecting to a PACS: Osirix
+### 7. Connecting to a PACS: Osirix
 Now test the ability to connect to a PACS. As a first instance, we will connect to an Osirix instance running as a PACS on the same machine. 
 - [Setup Osirix as a PACS](https://github.com/4Quant/COPD-staging/wiki/How-To-Setup-Osirix-PACS)  
 - Activate Osirix as a PACS server: Osirix->Preferences->Listener
@@ -214,16 +214,17 @@ CREATE TEMPORARY TABLE simba USING fourquant.pacs OPTIONS (bind "YETI", username
 ```
 select patientid,studydate,seriesDescription,runmap(run2(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Segment Lung Tissue",""),"PD LAA Quantify SegmentedLung","") AS Results from simba where success=true limit 5;
 
-+------------+------------+--------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--+
-| patientid  | studydate  | seriesDescription  |                                                                                                                                                                                 Results                                                                                                                                                                                  |
-+------------+------------+--------------------+-----------------------------------------------------------------------------------------------------------------------------
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-------------------------------------------------------------+--+
++------------------------------------------------------------------------------------------------------------------------------------+--+
+| patientid  | studydate  | seriesDescription  |    Results                                                                                                                                                                                  |
++------------+------------+--------------------+-------------------------------------------------------------------------------------+--+
 | A142       | 20000101   | lung f50i            | {"LAA-950mm^3":[1308273],"LungVol (Liters)":[4.3],"PD15":[-984.0],}
 | A136       | 20000101   | lung f50i            | {"LAA-950mm^3":[3391986],"LungVol (Liters)":[9.1],"PD15":[-1024.0],}
 | A139       | 20000101   | lung f50i            | {"LAA-950mm^3":[1926367],"LungVol (Liters)":[6.1],"PD15":[-1006.0],}
-+------------+------------+--------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-------------------------------------------------------------+--+
++------------------------------------------------------------------------------------------------------------------------------------+--+
 3 rows selected (92.297 seconds)
 
 ```
+
+### FINISHED TESTING: Next
+- Load real data into Osirix
+- Connect to your Hospital PACS: This will require obtaining the proper permissions for connecting. 
