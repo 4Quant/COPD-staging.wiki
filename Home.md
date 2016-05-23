@@ -148,37 +148,82 @@ Commands to type follow the example ```0: jdbc:hive2://127.0.0.1:8000/>``` promp
 ### Connecting to a PACS: Osirix
 Now test the ability to connect to a PACS. As a first instance, we will connect to an Osirix instance running as a PACS on the same machine. 
 - [Setup Osirix as a PACS](https://github.com/4Quant/COPD-staging/wiki/How-To-Setup-Osirix-PACS)  
-- Load Patient Data to Osirix PACS 
-- Create PatientList CSV input file.  As a demo, create a sample PatientList file containing a list of PatientNames taken from your Osirix PACS.  Include any available fields of the following:
+- Activate Osirix as a PACS server: Osirix->Preferences->Listener
 ```
-PatientName;PatientID;StudyInstanceUID;StudyDate;StudyDescription;SeriesInstanceUID;SeriesDescription;Result
+x-ACTIVATE DICOM LISTENER WHEN OSIRIX IS RUNNING
+AETitle: OSIRIX
+PortNumber: 11112
+```
+- Give permission for access from your computer: Osirix->Preferences->Locations->AddNode
+```
+Address: 127.0.0.1
+AETitle: YourComputerName (ie:YETI)
+Port: 11113
+x-Q&R
+C-GET
 ```
 
-So for three made up subjects, with some names and some patientID available, a typical file will be:
-```
-yeti:riqae tomjre$ cat studyData3.csv 
-Patient Name;Patient ID;Study Instance UID;Study Date;Study Description;Series Instance UID;SeriesDescription Description;Result
-Neri^Mario;;;;;;;
-Rossi Maria;;;;;;;
-Verdi Simona;;;;;;;
+- Load Sample Patient Data (3 cases are sufficient) into Osirix, start with your own data or download sample Thorax CT data from the SIMBA publicly available database: [http://www.via.cornell.edu/lungdb.html](http://www.via.cornell.edu/lungdb.html)
+- In this example, we will download the ten sample set available at: [http://www.via.cornell.edu/lungdb.html - W0001-W0010](javascript:subhelp('PCsub1-20090909.zip','ELCAP Image Download','2'))
+- Import the .zip file directly into Osirix (File->Import)
 
+- Using any text editor, Create PatientList CSV input file with the PatientName field which reflects the names of a few patients with Thorax CT's currently stored in your Osirix PACS.  In this example we use the "Anonymized" Names (A136, A139, A142) from the SIMBA dataset (see above) and create a file called "simba.csv":
 ```
+Patient Name;Patient ID;Study Instance UID;Study Date;Study Description;Series Instance UID;Series Description;Result
+A136;;;;;;;
+A139;;;;;;;
+A142;;;;;;;
+```
+
 - Load Table based on this CSV file:
 ```
-CREATE TEMPORARY TABLE studyData3 USING fourquant.pacs OPTIONS (bind "YETI", username "OSIRIX", server "localhost", port "11112", path "studyData3.csv");
+CREATE TEMPORARY TABLE simba USING fourquant.pacs OPTIONS (bind "YETI", username "OSIRIX", server "localhost", port "11112", path "simba.csv");
 ```
 
-- Query to Complete PatientList
+- Query to Complete PatientList and check success of connection
 ```
-select patientname,patientid,studydate,studydescription,success from studyData3;
+0: jdbc:hive2://127.0.0.1:8000/> select patientname,patientid,studydate,studydescription,success from simba;
+
++--------------+------------+------------+-------------------+----------+--+
+| patientname  | patientid  | studydate  | studydescription  | success  |
++--------------+------------+------------+-------------------+----------+--+
+| A142         | A142       | 20000101   | CT Thorax         | true     |
+| A136         | A136       | 20000101   | CT Thorax         | true     |
+| A139         | A139       | 20000101   | CT Thorax         | true     |
++--------------+------------+------------+-------------------+----------+--+
+3 rows selected (0.344 seconds)
+
 ```
-- Perform Simple Quantization on PatientList
+- Perform Simple Quantization on PatientList 
 ```
-select patientname,seriesDescription,runmap(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Measure","") from csvfedpacs  WHERE success=true;
+0: jdbc:hive2://127.0.0.1:8000/>select patientID,studydate,seriesDescription,runmap(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Measure","") from simba  WHERE success=true;
+
++------------+------------+--------------------+-----------------------------------------------------------+--+
+| patientID  | studydate  | seriesDescription  |                          Measure                          |
++------------+------------+--------------------+-----------------------------------------------------------+--+
+| A142       | 20000101   | lung f50i          | {"Area":[102400.0],"Mean":[-1029.8790435791016]}          |
+| A136       | 20000101   | lung f50i          | {"Area":[152100.0998400164],"Mean":[-986.7314796447754]}  |
+| A139       | 20000101   | lung f50i          | {"Area":[132496.1863680655],"Mean":[-968.3294448852539]}  |
++------------+------------+--------------------+-----------------------------------------------------------+--+
+3 rows selected (19.683 seconds)
+
 ```
 
 - Perform COPD PD15/LAA Quantization:
 
 ```
-select patientname,seriesDescription,studydate,runmap(run2(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Segment Lung Tissue",""),"PD LAA Quantify SegmentedLung","") from studyData3 where success=true limit 5;
+select patientid,studydate,seriesDescription,runmap(run2(fetch_dicom_imagej(studyInstanceUID,seriesInstanceUID),"Segment Lung Tissue",""),"PD LAA Quantify SegmentedLung","") AS Results from simba where success=true limit 5;
+
++------------+------------+--------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--+
+| patientid  | studydate  | seriesDescription  |                                                                                                                                                                                 Results                                                                                                                                                                                  |
++------------+------------+--------------------+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------+--+
+| A142       | 20000101   | lung f50i            | {"LAA-950mm^3":[1308273],"LungVol (Liters)":[4.3],"PD15":[-984.0],}
+| A136       | 20000101   | lung f50i            | {"LAA-950mm^3":[3391986],"LungVol (Liters)":[9.1],"PD15":[-1024.0],}
+| A139       | 20000101   | lung f50i            | {"LAA-950mm^3":[1926367],"LungVol (Liters)":[6.1],"PD15":[-1006.0],}
++------------+------------+--------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------+--+
+3 rows selected (92.297 seconds)
+
 ```
