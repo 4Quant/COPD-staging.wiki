@@ -233,6 +233,7 @@ select patientid,studydate,seriesDescription,runmap(run2(fetch_dicom_imagej(stud
 ```
 CREATE TEMPORARY TABLE simba USING fourquant.pacs OPTIONS (bind "YETI", username "GENERAL_HOSPITAL_PACS", server "10.1.1.231", port "11112", path "simba.csv");
 ```
+- Try [Advanced-RIQAE-SQL-Commands](https://github.com/4Quant/COPD-staging/wiki/Advanced-RIQAE-SQL-Commands)
 All other parameters should work the same.
 
 En Guete!
