@@ -235,4 +235,5 @@ CREATE TEMPORARY TABLE simba USING fourquant.pacs OPTIONS (bind "YETI", username
 ```
 - Try [Advanced-RIQAE-SQL-Commands](https://github.com/4Quant/COPD-staging/wiki/Advanced-RIQAE-SQL-Commands)
 
-En Guete!
+
+Viel Spass!
