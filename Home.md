@@ -233,3 +233,6 @@ select patientid,studydate,seriesDescription,runmap(run2(fetch_dicom_imagej(stud
 ```
 CREATE TEMPORARY TABLE simba USING fourquant.pacs OPTIONS (bind "YETI", username "GENERAL_HOSPITAL_PACS", server "10.1.1.231", port "11112", path "simba.csv");
 ```
+All other parameters should work the same.
+
+En Guete!
